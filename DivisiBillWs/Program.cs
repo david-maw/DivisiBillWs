@@ -9,6 +9,10 @@ var builder = FunctionsApplication.CreateBuilder(args);
 
 builder.ConfigureFunctionsWebApplication();
 
+builder.Services
+    .AddApplicationInsightsTelemetryWorkerService()
+    .ConfigureFunctionsApplicationInsights();
+
 builder.UseMiddleware<CustomExceptionHandler>();
 builder.UseMiddleware<AuthenticationMiddleware>();
 
